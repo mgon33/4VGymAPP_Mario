@@ -1,0 +1,24 @@
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  background-color: var(--gris);
+}
+
+.header-logo {
+  position: absolute;
+  left: 30px;
+  font-size: 64px;
+  color: var(--rojo);
+  transform: rotate(-45deg);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: var(--rojo);
+}
