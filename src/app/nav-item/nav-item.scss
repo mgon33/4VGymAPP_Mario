@@ -1,0 +1,27 @@
+:host {
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: 80px;
+  border-top: 5px solid transparent;
+  background-color: var(--blanco);
+  color: var(--gris-oscuro);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.nav-item-icon {
+  font-size: 44px;
+}
+
+.active {
+  color: var(--rojo);
+  border-top-color: var(--rojo);
+}

@@ -1,0 +1,5 @@
+<nav class="nav-bar">
+  @for (option of options; track option.route) {
+    <app-nav-item [label]="option.label" [icon]="option.icon" [route]="option.route" />
+  }
+</nav>
