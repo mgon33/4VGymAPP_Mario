@@ -1,0 +1,21 @@
+.monitor-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--rojo);
+}
+
+.monitor-avatar-icon {
+  font-size: 64px;
+}
+
+.monitor-avatar-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.monitor-avatar-name {
+  font-size: 12px;
+}

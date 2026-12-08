@@ -1,5 +1,5 @@
 <div class="date-navigator">
-  <app-arrow-button direction="left" (clicked)="moveDays(-1)" />
+  <app-icon-button icon="keyboard_double_arrow_left" size="large" (clicked)="moveDays(-1)" />
   <span class="date-navigator-text">{{ dateText() }}</span>
-  <app-arrow-button direction="right" (clicked)="moveDays(1)" />
+  <app-icon-button icon="keyboard_double_arrow_right" size="large" (clicked)="moveDays(1)" />
 </div>

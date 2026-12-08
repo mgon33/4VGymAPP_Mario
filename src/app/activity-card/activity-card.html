@@ -1,0 +1,15 @@
+<article class="activity-card">
+  <div class="activity-card-monitors">
+    @for (monitor of activity().monitors; track monitor.id) {
+      <app-monitor-avatar [name]="monitor.name" [photo]="monitor.photo" />
+    }
+  </div>
+  <div class="activity-card-type">
+    <span class="material-symbols-outlined activity-card-type-icon">{{ typeIcon() }}</span>
+    <span class="activity-card-type-name">{{ activity().activity_type.name }}</span>
+  </div>
+  <div class="activity-card-actions">
+    <app-icon-button icon="delete" (clicked)="deleteActivity.emit(activity())" />
+    <app-icon-button icon="edit" (clicked)="editActivity.emit(activity())" />
+  </div>
+</article>

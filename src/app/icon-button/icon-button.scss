@@ -1,4 +1,4 @@
-.arrow-button {
+.icon-button {
   display: flex;
   padding: 0;
   border: none;
@@ -7,6 +7,10 @@
   cursor: pointer;
 
   span {
-    font-size: 48px;
+    font-size: 26px;
   }
+}
+
+.large span {
+  font-size: 48px;
 }

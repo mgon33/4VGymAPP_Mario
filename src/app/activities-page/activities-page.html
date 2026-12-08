@@ -1,6 +1,11 @@
 <section class="activities-page">
   <aside class="activities-calendar"></aside>
   <div class="activities-day">
-    <app-date-navigator [date]="selectedDate()" (dateChange)="selectedDate.set($event)" />
+    <app-date-navigator [date]="selectedDate()" (dateChange)="changeDate($event)" />
+    <div class="activities-slots">
+      @for (slot of slots; track slot.start) {
+        <app-bloque-actividad [inicio]="slot.start" [fin]="slot.end" [actividad]="activityAt(slot.start)" />
+      }
+    </div>
   </div>
 </section>

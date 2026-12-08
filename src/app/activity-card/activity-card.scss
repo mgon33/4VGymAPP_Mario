@@ -1,0 +1,37 @@
+.activity-card {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 10px 12px 10px 20px;
+  background-color: var(--gris);
+}
+
+.activity-card-monitors {
+  display: flex;
+  gap: 16px;
+}
+
+.activity-card-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  color: var(--rojo);
+  opacity: 0.6;
+}
+
+.activity-card-type-icon {
+  font-size: 72px;
+}
+
+.activity-card-type-name {
+  font-size: 12px;
+}
+
+.activity-card-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  margin-left: 16px;
+}

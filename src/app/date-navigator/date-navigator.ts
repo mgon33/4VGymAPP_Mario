@@ -1,8 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
-import { ArrowButton } from '../arrow-button/arrow-button';
-
+import { IconButton } from '../icon-button/icon-button';
 @Component({
-  imports: [ArrowButton],
+  imports: [IconButton],
   selector: 'app-date-navigator',
   styleUrl: './date-navigator.scss',
   templateUrl: './date-navigator.html',

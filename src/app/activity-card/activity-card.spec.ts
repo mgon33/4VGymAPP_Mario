@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ArrowButton } from './arrow-button';
+import { ActivityCard } from './activity-card';
 
-describe('ArrowButton', () => {
-  let component: ArrowButton;
-  let fixture: ComponentFixture<ArrowButton>;
+describe('ActivityCard', () => {
+  let component: ActivityCard;
+  let fixture: ComponentFixture<ActivityCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ArrowButton],
+      imports: [ActivityCard],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ArrowButton);
+    fixture = TestBed.createComponent(ActivityCard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

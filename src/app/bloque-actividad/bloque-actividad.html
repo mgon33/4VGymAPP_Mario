@@ -1,0 +1,16 @@
+<div class="bloque-actividad">
+  <div class="bloque-actividad-horas">
+    <span>{{ inicio() }}</span>
+    <span>{{ fin() }}</span>
+  </div>
+  <div class="bloque-actividad-tarjeta">
+    @if (actividad(); as actividad) {
+      <app-activity-card
+        [activity]="actividad"
+        (editActivity)="editarActividad.emit($event)"
+        (deleteActivity)="borrarActividad.emit($event)" />
+    } @else {
+      <app-bloque-libre (anadir)="anadirActividad.emit(inicio())" />
+    }
+  </div>
+</div>
