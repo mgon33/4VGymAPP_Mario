@@ -1,0 +1,14 @@
+.date-navigator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.date-navigator-text {
+  min-width: 340px;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--gris-oscuro);
+}

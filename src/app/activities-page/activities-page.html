@@ -1,1 +1,6 @@
-<p>activities-page works!</p>
+<section class="activities-page">
+  <aside class="activities-calendar"></aside>
+  <div class="activities-day">
+    <app-date-navigator [date]="selectedDate()" (dateChange)="selectedDate.set($event)" />
+  </div>
+</section>

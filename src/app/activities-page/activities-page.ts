@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { DateNavigator } from '../date-navigator/date-navigator';
 
 @Component({
-  imports: [],
+  imports: [DateNavigator],
   selector: 'app-activities-page',
   styleUrl: './activities-page.scss',
   templateUrl: './activities-page.html',
 })
-export class ActivitiesPage {}
+export class ActivitiesPage {
+  selectedDate = signal(new Date());
+}
