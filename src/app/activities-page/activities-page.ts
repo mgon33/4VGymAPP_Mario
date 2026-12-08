@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { DateNavigator } from '../date-navigator/date-navigator';
 import { BloqueActividad } from '../bloque-actividad/bloque-actividad';
 import { ActivityService } from '../services/activity-service';
@@ -20,10 +21,19 @@ export class ActivitiesPage {
     { start: '17:30', end: '19:00' },
   ];
 
+  private subscriptionUpdate: Subscription | null = null;
+
   constructor(private activityService: ActivityService) { }
 
   ngOnInit() {
     this.loadActivities();
+    this.subscriptionUpdate = this.activityService.changesOnActivities.subscribe(() => {
+      this.loadActivities();
+    });
+  }
+
+  ngOnDestroy() {
+    this.subscriptionUpdate!.unsubscribe();
   }
 
   loadActivities() {
@@ -40,5 +50,16 @@ export class ActivitiesPage {
 
   activityAt(start: string): ActivityModel | undefined {
     return this.activities().find(activity => activity.date_start.substring(11, 16) === start);
+  }
+
+  deleteActivity(activity: ActivityModel) {
+    const hour = activity.date_start.substring(11, 16);
+    if (!confirm(`¿Seguro que quieres borrar ${activity.activity_type.name} de las ${hour}?`)) {
+      return;
+    }
+    this.activityService.deleteActivity(activity.id).subscribe({
+      next: () => this.activityService.notifyUpdateActivities(null),
+      error: error => alert(error.error?.description ?? 'No se ha podido borrar la actividad')
+    });
   }
 }

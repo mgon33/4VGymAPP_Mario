@@ -4,7 +4,11 @@
     <app-date-navigator [date]="selectedDate()" (dateChange)="changeDate($event)" />
     <div class="activities-slots">
       @for (slot of slots; track slot.start) {
-        <app-bloque-actividad [inicio]="slot.start" [fin]="slot.end" [actividad]="activityAt(slot.start)" />
+        <app-bloque-actividad
+          [inicio]="slot.start"
+          [fin]="slot.end"
+          [actividad]="activityAt(slot.start)"
+          (borrarActividad)="deleteActivity($event)" />
       }
     </div>
   </div>
