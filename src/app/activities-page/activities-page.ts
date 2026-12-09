@@ -4,9 +4,11 @@ import { DateNavigator } from '../date-navigator/date-navigator';
 import { BloqueActividad } from '../bloque-actividad/bloque-actividad';
 import { ActivityService } from '../services/activity-service';
 import { ActivityModel } from '../models/activity-model';
+import { Modal } from '../modal/modal';
+import { FormularioActividad } from '../formulario-actividad/formulario-actividad';
 
 @Component({
-  imports: [DateNavigator, BloqueActividad],
+  imports: [DateNavigator, BloqueActividad, Modal, FormularioActividad],
   selector: 'app-activities-page',
   styleUrl: './activities-page.scss',
   templateUrl: './activities-page.html',
@@ -20,6 +22,9 @@ export class ActivitiesPage {
     { start: '13:30', end: '15:00' },
     { start: '17:30', end: '19:00' },
   ];
+
+  bloqueSeleccionado = signal<{ start: string, end: string } | null>(null);
+  actividadSeleccionada = signal<ActivityModel | undefined>(undefined);
 
   private subscriptionUpdate: Subscription | null = null;
 
@@ -61,5 +66,14 @@ export class ActivitiesPage {
       next: () => this.activityService.notifyUpdateActivities(null),
       error: error => alert(error.error?.description ?? 'No se ha podido borrar la actividad')
     });
+  }
+
+  abrirFormulario(bloque: { start: string, end: string }, actividad?: ActivityModel) {
+    this.bloqueSeleccionado.set(bloque);
+    this.actividadSeleccionada.set(actividad);
+  }
+
+  cerrarFormulario() {
+    this.bloqueSeleccionado.set(null);
   }
 }

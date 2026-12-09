@@ -8,8 +8,21 @@
           [inicio]="slot.start"
           [fin]="slot.end"
           [actividad]="activityAt(slot.start)"
+          (anadirActividad)="abrirFormulario(slot)"
+          (editarActividad)="abrirFormulario(slot, $event)"
           (borrarActividad)="deleteActivity($event)" />
       }
     </div>
   </div>
 </section>
+
+@if (bloqueSeleccionado(); as bloque) {
+  <app-modal>
+    <app-formulario-actividad
+      [fecha]="selectedDate()"
+      [inicio]="bloque.start"
+      [fin]="bloque.end"
+      [actividad]="actividadSeleccionada()"
+      (cerrar)="cerrarFormulario()" />
+  </app-modal>
+}

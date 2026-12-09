@@ -1,0 +1,32 @@
+<form class="formulario" [formGroup]="actividadForm" (ngSubmit)="guardar()">
+  <div class="formulario-campo">
+    <label for="tipo">Tipo Actividad</label>
+    <select id="tipo" formControlName="tipo" (change)="cambiarTipo()">
+      <option value="" disabled>Selecciona un tipo</option>
+      @for (tipo of tipos(); track tipo.id) {
+        <option [value]="tipo.id">{{ tipo.name }}</option>
+      }
+    </select>
+  </div>
+
+  @for (control of controlesMonitores(); track $index) {
+    <div class="formulario-campo">
+      <label [for]="'monitor' + $index">Monitor {{ $index + 1 }}</label>
+      <select [id]="'monitor' + $index" [formControl]="control">
+        <option value="" disabled>Selecciona un monitor</option>
+        @for (monitor of monitores(); track monitor.id) {
+          <option [value]="monitor.id">{{ monitor.name }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="formulario-error">{{ error() }}</p>
+  }
+
+  <div class="formulario-botones">
+    <button class="boton boton-aceptar" type="submit" [disabled]="!formularioValido()">ACEPTAR</button>
+    <button class="boton boton-cancelar" type="button" (click)="cerrar.emit()">CANCELAR</button>
+  </div>
+</form>
