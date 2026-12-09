@@ -58,11 +58,7 @@ export class ActivitiesPage {
     return this.activities().find(activity => activity.date_start.substring(11, 16) === start);
   }
 
-  deleteActivity(activity: ActivityModel) {
-    const hour = activity.date_start.substring(11, 16);
-    if (!confirm(`¿Seguro que quieres borrar ${activity.activity_type.name} de las ${hour}?`)) {
-      return;
-    }
+    deleteActivity(activity: ActivityModel) {
     this.activityService.deleteActivity(activity.id).subscribe({
       next: () => this.activityService.notifyUpdateActivities(null),
       error: error => alert(error.error?.description ?? 'No se ha podido borrar la actividad')

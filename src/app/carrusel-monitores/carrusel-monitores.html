@@ -1,0 +1,15 @@
+<div class="carrusel">
+  <app-icon-button icon="keyboard_double_arrow_left" size="large" (clicked)="mover(-1)" />
+  <div class="carrusel-tarjetas">
+    @for (monitor of visibles(); track monitor.id) {
+      <app-tarjeta-monitor
+        [monitor]="monitor"
+        (editar)="editarMonitor.emit($event)"
+        (borrar)="borrarMonitor.emit($event)" />
+    }
+    @if (visibles().length === 0) {
+      <p class="carrusel-vacio">No hay monitores</p>
+    }
+  </div>
+  <app-icon-button icon="keyboard_double_arrow_right" size="large" (clicked)="mover(1)" />
+</div>

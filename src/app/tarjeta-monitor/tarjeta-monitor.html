@@ -1,0 +1,9 @@
+<article class="tarjeta-monitor">
+  <div class="tarjeta-monitor-acciones">
+    <app-icon-button icon="delete" (clicked)="borrar.emit(monitor())" />
+    <app-icon-button icon="edit" (clicked)="editar.emit(monitor())" />
+  </div>
+  <app-monitor-avatar [name]="monitor().name" [photo]="monitor().photo" />
+  <span class="tarjeta-monitor-dato">{{ monitor().email }}</span>
+  <span class="tarjeta-monitor-dato">{{ monitor().phone }}</span>
+</article>

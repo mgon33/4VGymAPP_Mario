@@ -1,0 +1,20 @@
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 400px;
+  padding: 8px 14px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris);
+  border-radius: 20px;
+  color: var(--gris-oscuro);
+}
+
+.buscador-campo {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--gris-oscuro);
+}

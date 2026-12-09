@@ -1,1 +1,9 @@
-<p>monitors-page works!</p>
+<section class="monitors-page">
+  <div class="monitors-barra">
+    <app-buscador (buscar)="filtro.set($event)" />
+    <app-icon-button icon="add" size="large" />
+  </div>
+  <app-carrusel-monitores
+    [monitores]="monitoresFiltrados()"
+    (borrarMonitor)="deleteMonitor($event)" />
+</section>

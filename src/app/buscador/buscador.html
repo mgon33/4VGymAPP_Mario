@@ -1,0 +1,9 @@
+<div class="buscador">
+  <span class="material-symbols-outlined">search</span>
+  <input
+    class="buscador-campo"
+    type="text"
+    placeholder="Buscar"
+    [formControl]="busqueda"
+    (input)="buscar.emit(busqueda.value ?? '')" />
+</div>
