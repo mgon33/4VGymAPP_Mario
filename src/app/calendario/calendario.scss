@@ -1,0 +1,52 @@
+.calendario {
+  padding: 16px;
+  background-color: var(--blanco);
+  border-radius: 4px;
+}
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendario-titulo {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--gris-oscuro);
+}
+
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendario-dia-semana {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--rojo);
+}
+
+.calendario-dia {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--gris-oscuro);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--gris);
+  }
+
+  &.seleccionado {
+    background-color: var(--rojo);
+    color: var(--blanco);
+  }
+}

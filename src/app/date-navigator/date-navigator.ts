@@ -1,5 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { IconButton } from '../icon-button/icon-button';
+import { MESES } from '../meses';
+
 @Component({
   imports: [IconButton],
   selector: 'app-date-navigator',
@@ -10,12 +12,9 @@ export class DateNavigator {
   date = input.required<Date>();
   dateChange = output<Date>();
 
-  months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-
   dateText = computed(() => {
     const date = this.date();
-    return `${date.getDate()} ${this.months[date.getMonth()]} ${date.getFullYear()}`;
+    return `${date.getDate()} ${MESES[date.getMonth()]} ${date.getFullYear()}`;
   });
 
   moveDays(days: number) {

@@ -6,9 +6,10 @@ import { ActivityService } from '../services/activity-service';
 import { ActivityModel } from '../models/activity-model';
 import { Modal } from '../modal/modal';
 import { FormularioActividad } from '../formulario-actividad/formulario-actividad';
+import { Calendario } from '../calendario/calendario';
 
 @Component({
-  imports: [DateNavigator, BloqueActividad, Modal, FormularioActividad],
+  imports: [DateNavigator, BloqueActividad, Modal, FormularioActividad, Calendario],
   selector: 'app-activities-page',
   styleUrl: './activities-page.scss',
   templateUrl: './activities-page.html',

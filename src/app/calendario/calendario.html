@@ -1,0 +1,26 @@
+<div class="calendario">
+  <div class="calendario-cabecera">
+    <app-icon-button icon="chevron_left" (clicked)="cambiarMes(-1)" />
+    <span class="calendario-titulo">{{ tituloMes() }}</span>
+    <app-icon-button icon="chevron_right" (clicked)="cambiarMes(1)" />
+  </div>
+
+  <div class="calendario-dias">
+    @for (nombre of diasSemana; track nombre) {
+      <span class="calendario-dia-semana">{{ nombre }}</span>
+    }
+    @for (dia of dias(); track $index) {
+      @if (dia) {
+        <button
+          class="calendario-dia"
+          type="button"
+          [class.seleccionado]="esSeleccionado(dia)"
+          (click)="seleccionar(dia)">
+          {{ dia.getDate() }}
+        </button>
+      } @else {
+        <span></span>
+      }
+    }
+  </div>
+</div>

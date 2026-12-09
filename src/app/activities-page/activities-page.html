@@ -1,5 +1,7 @@
 <section class="activities-page">
-  <aside class="activities-calendar"></aside>
+  <aside class="activities-calendar">
+    <app-calendario [fecha]="selectedDate()" (fechaChange)="changeDate($event)" />
+  </aside>
   <div class="activities-day">
     <app-date-navigator [date]="selectedDate()" (dateChange)="changeDate($event)" />
     <div class="activities-slots">
