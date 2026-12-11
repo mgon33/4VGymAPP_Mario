@@ -1,0 +1,41 @@
+<form class="formulario" [formGroup]="monitorForm" (ngSubmit)="guardar()">
+  <span class="material-symbols-outlined formulario-monitor-foto">person</span>
+
+  <div class="formulario-campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" formControlName="nombre" />
+    @if (nombre?.invalid && (nombre?.dirty || nombre?.touched)) {
+      <span class="formulario-error">El nombre es obligatorio</span>
+    }
+  </div>
+
+  <div class="formulario-campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    @if (email?.invalid && (email?.dirty || email?.touched)) {
+      @if (email?.hasError('required')) {
+        <span class="formulario-error">El email es obligatorio</span>
+      }
+      @if (email?.hasError('email')) {
+        <span class="formulario-error">El formato del email no es válido</span>
+      }
+    }
+  </div>
+
+  <div class="formulario-campo">
+    <label for="telefono">Teléfono</label>
+    <input id="telefono" type="tel" formControlName="telefono" />
+    @if (telefono?.invalid && (telefono?.dirty || telefono?.touched)) {
+      <span class="formulario-error">El teléfono es obligatorio</span>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="formulario-error">{{ error() }}</p>
+  }
+
+  <div class="formulario-botones">
+    <button class="boton boton-aceptar" type="submit" [disabled]="monitorForm.invalid">ACEPTAR</button>
+    <button class="boton boton-cancelar" type="button" (click)="cerrar.emit()">CANCELAR</button>
+  </div>
+</form>

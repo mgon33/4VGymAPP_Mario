@@ -1,9 +1,18 @@
 <section class="monitors-page">
   <div class="monitors-barra">
     <app-buscador (buscar)="filtro.set($event)" />
-    <app-icon-button icon="add" size="large" />
+    <app-icon-button icon="add" size="large" (clicked)="abrirFormulario()" />
   </div>
   <app-carrusel-monitores
     [monitores]="monitoresFiltrados()"
+    (editarMonitor)="abrirFormulario($event)"
     (borrarMonitor)="deleteMonitor($event)" />
 </section>
+
+@if (formularioAbierto()) {
+  <app-modal>
+    <app-formulario-monitor
+      [monitor]="monitorSeleccionado()"
+      (cerrar)="cerrarFormulario()" />
+  </app-modal>
+}
