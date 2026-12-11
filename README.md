@@ -1,59 +1,75 @@
-# GymApiAPP
+# 4V GYM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+Aplicación en Angular para gestionar las actividades y los monitores del gimnasio 4V GYM. Está pensada para usarse en tablet o portátil.
 
-## Development server
+## Qué se puede hacer
 
-To start a local development server, run:
+**Actividades:** elegir un día en el calendario o pasar de un día a otro con las flechas. Cada día tiene 3 bloques (10:00, 13:30 y 17:30). En los bloques libres se puede añadir una actividad con el +, y las que ya existen se pueden editar o borrar.
+
+**Monitores:** ver los monitores en un carrusel, buscarlos por nombre, crear nuevos y editarlos o borrarlos. Un monitor que tiene actividades no se puede borrar.
+
+## Entorno de desarrollo
+
+- Node.js 24
+- Angular 22 (Angular CLI)
+- Visual Studio Code
+- Una API de prueba hecha con Express, en la carpeta `mock-api`
+
+## Cómo arrancarlo
+
+Primero hay que instalar las dependencias:
+
+```bash
+npm install
+```
+
+Después se arranca la API en una terminal:
+
+```bash
+node mock-api/server.js
+```
+
+Y la aplicación en otra:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación se abre en `http://localhost:4200` y la API está en `http://localhost:3000`. Los datos de la API se guardan en memoria, así que al reiniciarla vuelven los de ejemplo.
 
-## Code scaffolding
+## Diagrama de componentes
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+```mermaid
+flowchart TD
+    App --> Header
+    App --> NavBar
+    NavBar --> NavItem
+    App --> ActivitiesPage
+    App --> MonitorsPage
 
-```bash
-ng generate component component-name
+    ActivitiesPage --> Calendario
+    ActivitiesPage --> DateNavigator
+    ActivitiesPage --> BloqueActividad
+    BloqueActividad --> ActivityCard
+    BloqueActividad --> BloqueLibre
+    ActivityCard --> MonitorAvatar1[MonitorAvatar]
+    ActivitiesPage --> Modal1[Modal]
+    Modal1 --> FormularioActividad
+
+    MonitorsPage --> Buscador
+    MonitorsPage --> CarruselMonitores
+    CarruselMonitores --> TarjetaMonitor
+    TarjetaMonitor --> MonitorAvatar2[MonitorAvatar]
+    MonitorsPage --> Modal2[Modal]
+    Modal2 --> FormularioMonitor
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+`IconButton` (el botón de los iconos) y `Modal` se reutilizan en varias partes de la aplicación.
 
-```bash
-ng generate --help
-```
+## Cómo seguir desarrollándolo
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Los componentes están en `src/app`, cada uno en su carpeta. Para crear uno nuevo: `ng generate component nombre`.
+- Las llamadas a la API están en los servicios de `src/app/services`, y la dirección de la API está en `api-config.ts`.
+- Los modelos de datos están en `src/app/models`.
+- Los colores y los estilos de los formularios están en `src/styles.scss`.
+- Los datos de ejemplo de la API están en `mock-api/mock-data`.
